@@ -1,0 +1,345 @@
+/* Container form registrasi */
+.register-form {
+    text-align: center;
+}
+
+.register-form h2 {
+    margin-bottom: 20px;
+}
+
+/* Form container */
+.form-container {
+    width: 100%;
+    max-width: 400px;
+    position: relative;
+    padding: 25px;
+    border-radius: 8px;
+    z-index: 1;
+    background: var(--light-bg);
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+    transition: background 0.3s;
+    border: 3px solid #d71a28;
+}
+
+.wrapper {
+    display: flex;
+    justify-content: center; /* Tengahkan horizontal */
+    align-items: center; /* Tengahkan vertikal */
+    height: 100vh; /* Gunakan tinggi penuh layar */
+    width: 100vw; /* Gunakan lebar penuh layar */
+}
+
+/* New Input Styling */
+.group {
+    display: flex;
+    line-height: 28px;
+    align-items: center;
+    position: relative;
+    width: 100%;
+    margin-bottom: 15px;
+}
+
+
+.input::placeholder {
+    color: #bdbecb;
+}
+
+.input:hover {
+    box-shadow: 0 0 0 2.5px #2f303d, 0px 0px 25px -15px #000;
+}
+
+.input:active {
+    transform: scale(0.95);
+}
+
+.input:focus {
+    box-shadow: 0 0 0 2.5px #2f303d;
+}
+
+/* Light mode adjustments for new input style */
+.light-mode .input {
+    background-color: #f8f9fa;
+    color: #333;
+    box-shadow: 0 0 0 1.5px #ced4da, 0 0 25px -17px #8c8c8c;
+}
+
+.light-mode .input::placeholder {
+    color: #6c757d;
+}
+
+.light-mode .input:hover {
+    box-shadow: 0 0 0 2.5px #80bdff, 0px 0px 25px -15px #8c8c8c;
+}
+
+.light-mode .input:focus {
+    box-shadow: 0 0 0 2.5px #80bdff;
+}
+
+/* Pengaturan form-control untuk light mode */
+.light-mode .form-control {
+    background-color: #f8f9fa; /* Warna latar terang */
+    color: #333; /* Warna teks gelap */
+    border: 1px solid #ced4da; /* Border tipis abu-abu */
+    transition: all 0.3s ease;
+}
+
+.light-mode .form-control:focus {
+    background-color: #ffffff; /* Putih saat fokus */
+    border-color: #80bdff; /* Warna border biru muda saat fokus */
+    box-shadow: 0 0 5px rgba(0,123,255,0.25); /* Efek bayangan ringan */
+    outline: none;
+}
+
+.light-mode .form-control::placeholder {
+    color: #6c757d; /* Warna placeholder abu-abu */
+}
+
+/* Form input */
+.input-container {
+    display: flex;
+    align-items: center;
+    background: #333;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+.input-container input {
+    flex: 1;
+    background: none;
+    border: none;
+    color: white;
+    padding: 5px;
+    outline: none;
+}
+
+.input-container i {
+    margin-left: 10px;
+    color: white;
+    cursor: pointer;
+}
+
+.input-group {
+    margin-bottom: 15px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+/* Tombol submit */
+.btn-register {
+    width: 100%;
+    padding: 14px;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: bold;
+    transition: background 0.3s;
+    margin-top: 1rem;
+}
+
+.btn-register:hover {
+    background: var(--button-hover);
+}
+
+/* Validasi Input */
+.is-invalid {
+    border: 2px solid var(--error-color, red);
+    background-color: rgba(255, 0, 0, 0.1);
+}
+
+/* Password wrapper styling */
+.password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.password-wrapper input {
+    width: 100%;
+    padding-right: 40px; /* Ruang untuk toggle password */
+}
+
+.toggle-password {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    z-index: 2;
+}
+
+.toggle-password:hover {
+    color: #d71a28; /* Warna saat hover */
+}
+
+.password-hint {
+    position: relative;
+    display: inline-block;
+    cursor: help;
+    margin-left: 5px;
+    color: #888;
+    transition: color 0.3s ease;
+}
+
+.password-hint:hover {
+    color: #d71a28;
+}
+
+.password-strength-hint {
+    display: none;
+    background-color: #f8f9fa;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    padding: 10px;
+    margin-top: 10px;
+    font-size: 0.9em;
+}
+
+.password-strength-hint h4 {
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.password-strength-hint ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.password-strength-hint li {
+    margin-bottom: 5px;
+    padding-left: 20px;
+    position: relative;
+}
+
+.password-strength-hint li::before {
+    content: '❌';
+    position: absolute;
+    left: 0;
+}
+
+.password-strength-hint li.valid::before {
+    content: '✅';
+}
+
+/* Mode Gelap */
+.dark-mode .password-strength-hint {
+    background-color: #2c2c2c;
+    border: 1px solid #444;
+    color: #e0e0e0;
+}
+
+.dark-mode .password-strength-hint h4 {
+    color: #f0f0f0;
+}
+
+.dark-mode .password-hint {
+    color: #999;
+}
+
+.dark-mode .password-hint:hover {
+    color: #d71a28;
+}
+
+/* Mode Terang */
+.light-mode .password-strength-hint {
+    background-color: #f8f9fa;
+    border: 1px solid #ddd;
+    color: #333;
+}
+
+.light-mode .password-strength-hint h4 {
+    color: #333;
+}
+
+.light-mode .password-hint {
+    color: #666;
+}
+
+.light-mode .password-hint:hover {
+    color: #d71a28;
+}
+
+/* Kriteria yang valid/tidak valid */
+.dark-mode .password-strength-hint li.valid::before {
+    content: '✅';
+    color: #4caf50;
+}
+
+.dark-mode .password-strength-hint li:not(.valid)::before {
+    content: '❌';
+    color: #f44336;
+}
+
+.light-mode .password-strength-hint li.valid::before {
+    content: '✅';
+    color: #2e7d32;
+}
+
+.light-mode .password-strength-hint li:not(.valid)::before {
+    content: '❌';
+    color: #d32f2f;
+}
+
+/* Transisi warna halus */
+.password-strength-hint,
+.password-hint {
+    transition: color 0.3s ease, background-color 0.3s ease;
+}
+
+/* Alert styles */
+.alert {
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+}
+
+.alert-danger {
+    background-color: rgba(215, 26, 40, 0.1);
+    border: 1px solid #d71a28;
+    color: #d71a28;
+}
+
+/* Button primary style */
+.btn-primary {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.btn-primary:hover {
+    background-color: #b71722;
+}
+
+.w-100 {
+    width: 100%;
+}
+
+.mt-3 {
+    margin-top: 15px;
+}
+
+.text-center {
+    text-align: center;
+}
+
+/* Link styling */
+a {
+    color: #d71a28;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}

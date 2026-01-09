@@ -1,0 +1,487 @@
+/* Import font */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@400;600&family=Rajdhani:wght@400;600&display=swap");
+
+/* Reset dasar */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", Arial, sans-serif;
+}
+
+/* Warna utama */
+:root {
+  --primary-color: #d71a28;
+  --secondary-color: #111;
+  --bg-color: #ffffff;
+  --light-bg: #fff;
+  --dark-bg: #1e1e1e;
+  --text-color: #333333;
+  --border-color: #dee2e6;
+  --light-border: #ddd;
+  --dark-border: #444;
+  --button-hover: #b0171f;
+  --input-bg: #ffffff;
+  --input-color: #495057;
+  --input-border: #ced4da;
+  /* Tambahkan warna status */
+  --success-color: #28a745;
+  --warning-color: #ffc107;
+  --danger-color: #dc3545;
+  --info-color: #17a2b8;
+}
+
+/* Body styling */
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  margin: 0;
+  transition: background-color 0.3s, color 0.3s;
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Default theme */
+.default-theme {
+  background-color: #f0f0f0; /* Light background for body */
+}
+
+/* Header and Footer */
+.header-container,
+.footer-container {
+  /* These will always be in dark mode */
+  background-color: #333;
+  color: #f0f0f0;
+}
+
+/* Content Area */
+.content {
+  margin-left: 250px;
+  width: calc(100% - 250px);
+  padding: 25px;
+  transition: all 0.3s ease;
+}
+
+/* Login page specific */
+.login-page .content {
+  background-color: #fff;
+  color: #333;
+}
+/* User Info */
+.user-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  padding-bottom: 15px;
+  color: white;
+}
+
+.user-info p {
+  margin: 0;
+  font-weight: bold;
+}
+
+.user-info .btn {
+  background: #d71a28;
+  color: white;
+  padding: 5px 10px;
+  text-decoration: none;
+  border-radius: 5px;
+  transition: 0.3s;
+}
+
+/* Form input - Updated with new style */
+.form-control {
+  width: 100%;
+  height: 45px;
+  padding-left: 15px;
+  border: 2px solid #afafaf; /* Border abu-abu terang yang konsisten */
+  border-radius: 12px;
+  outline: none;
+  color: #333333; /* Warna teks lebih gelap agar lebih jelas */
+  transition: all 0.25s cubic-bezier(0.19, 1, 0.22, 1);
+  cursor: text;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+
+.form-control::placeholder {
+  color: #797a80; /* Warna placeholder lebih gelap */
+}
+
+.form-control:hover {
+  border-color: #b0b0b0; /* Warna border saat hover */
+  box-shadow: 0 0 8px rgba(176, 176, 176, 0.5);
+}
+
+.form-control:focus {
+  border-color: #808080; /* Warna border saat focus */
+  color: #333333; /* Tetap gelap saat fokus */
+  box-shadow: 0 0 0 2px rgba(128, 128, 128, 0.3);
+}
+
+/* --- LOGOUT ICON --- */
+.logout-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
+.logout-icon img {
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.logout-icon:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.logout-icon img:hover {
+  transform: scale(1.1);
+}
+
+/* --- Header --- */
+.header-container {
+  width: 245px;
+  background-color: #222;
+  border-right: 3px solid #d71a28;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  position: fixed;
+  align-items: center;
+  margin-bottom: 20px;
+  color: white;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  top: 0;
+  left: 0;
+  z-index: 100;
+}
+
+/* --- Tabel --- */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  border-spacing: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+}
+
+.table thead th {
+  background-color: #111; /* Header sedikit lebih terang */
+  color: #fff;
+  padding: 12px 8px;
+  border-bottom: 1px solid #333; /* Border header */
+  text-align: left;
+  font-weight: bold;
+  vertical-align: middle;
+  position: relative; /* Untuk posisi icon sort */
+}
+
+.font {
+  color: #f7f7f7;
+}
+
+.table th,
+.table td {
+  padding: 12px 10px;
+  vertical-align: middle;
+  border: none;
+}
+
+.table tbody td {
+  padding: 10px 8px;
+  vertical-align: middle;
+}
+
+.table th {
+  background-color: #222;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.table th:first-child {
+  border-top-left-radius: 8px;
+}
+
+.table th:last-child {
+  border-top-right-radius: 8px;
+}
+
+.table-striped tbody tr:nth-of-type(odd) {
+  background-color: rgba(0, 0, 0, 0.2);
+}
+
+.table-striped tbody tr:hover {
+  background-color: rgb(82, 82, 82);
+  color: #f7f7f7;
+  transition: background-color 0.2s ease;
+}
+
+/* --- THEME BUTTON --- */
+.theme-button {
+  margin-top: auto;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 10px;
+  border-radius: 20px;
+  background-color: #333;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.3s ease;
+  overflow: hidden;
+}
+
+.icon {
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease;
+}
+
+/* --- Navbar --- */
+
+.navbar ul {
+  list-style: none;
+  margin-top: 20px;
+}
+
+.navbar li {
+  margin-bottom: 15px;
+}
+
+.navbar a {
+  text-decoration: none;
+  color: white;
+  display: block;
+  padding: 10px;
+  border-radius: 5px;
+  transition: background-color 0.3s;
+}
+
+.navbar a:hover {
+  color: #d71a28;
+}
+
+/* Container umum */
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 400px;
+  padding: 20px;
+  border-radius: 8px;
+  text-align: center;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+  background-color: #2a2a2a;
+}
+
+/* Tombol utama */
+.btn-primary {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 4px;
+  cursor: pointer;
+  width: 100%;
+}
+
+.btn-primary:focus,
+.form-control:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px #b6b6b6;
+}
+
+.btn-primary:hover {
+  background-color: #0069d9;
+}
+
+/* Link */
+.link-container {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.link-container a {
+  text-decoration: none;
+  color: #d71a28;
+  transition: color 0.3s ease;
+}
+
+.link-container a:hover {
+  text-decoration: underline;
+  color: var(--primary-color);
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+  .container {
+    max-width: 90%;
+    padding: 20px;
+  }
+
+  .btn-primary {
+    padding: 12px;
+  }
+
+  .form-control {
+    padding: 10px;
+  }
+}
+
+/* Responsive adjustments */
+@media (min-width: 1200px) {
+  .container-fluid {
+    max-width: 1140px;
+  }
+}
+
+@media (max-width: 992px) {
+  .navbar ul {
+    gap: 15px;
+  }
+
+  .header-container {
+    flex-direction: column;
+    gap: 15px;
+    padding: 15px;
+  }
+
+  .user-info {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .table {
+    overflow-x: auto;
+  }
+
+  .table th,
+  .table td {
+    padding: 8px 6px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar ul {
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .editable-table {
+    font-size: 0.75rem;
+  }
+
+  .editable-table th,
+  .editable-table td {
+    padding: 0.25rem;
+  }
+
+  .search-container {
+    padding: 0 15px;
+  }
+
+  .search-input,
+  .search-button {
+    font-size: 14px;
+    padding: 8px 12px;
+  }
+
+  .d-inline-flex {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .btn-sm {
+    padding: 0.2rem 0.4rem;
+    font-size: 0.75rem;
+  }
+
+  .form-select,
+  .btn-success {
+    width: 100%;
+  }
+
+  .col-md-6 {
+    flex: 0 0 50%;
+    max-width: 50%;
+  }
+
+  .table th,
+  .table td {
+    padding: 6px 4px;
+    font-size: 13px;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .btn-sm {
+    padding: 0.2rem 0.4rem;
+    font-size: 0.75rem;
+  }
+
+  .navbar ul {
+    flex-direction: column;
+  }
+
+  .editable-table {
+    font-size: 0.75rem;
+  }
+
+  .search-container {
+    padding: 0 15px;
+  }
+
+  .search-input,
+  .search-button {
+    font-size: 14px;
+    padding: 8px 12px;
+  }
+
+  .action-btns {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .row {
+    flex-direction: column;
+  }
+
+  .col-md-6 {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+
+  .content {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Mengatasi masalah yang sering muncul dengan border collapse pada beberapa browser */
+@-moz-document url-prefix() {
+  .table {
+    border-collapse: collapse;
+  }
+}
